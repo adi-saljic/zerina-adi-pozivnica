@@ -1,4 +1,4 @@
-import { useId, type FormEvent, type ReactNode } from 'react';
+import { useId, type FormEvent } from 'react';
 import { MESSAGE_MAX_LENGTH, type InvitationDto } from '../../../shared/schemas';
 import { isDraftComplete, type Draft } from '../../hooks/invitationReducer';
 import { bs } from '../../i18n/bs';
@@ -12,14 +12,12 @@ import styles from './Steps.module.css';
 
 /** Optional message to the couple, a summary of the answers, and "Spasi". */
 export function MessageStep({
-  top,
   invitation,
   draft,
   onMessage,
   onSave,
   onBack,
 }: {
-  top: ReactNode;
   invitation: InvitationDto;
   draft: Draft;
   onMessage: (message: string) => void;
@@ -42,9 +40,9 @@ export function MessageStep({
   }
 
   return (
-    <Screen title={bs.form.messageHeading} titleStyle="script" top={top}>
+    <Screen title={bs.form.messageHeading}>
       <Divider />
-      <form onSubmit={handleSubmit} noValidate>
+      <form className={styles.form} onSubmit={handleSubmit} noValidate>
         <div className={styles.field}>
           <label htmlFor={`${id}-message`}>{bs.form.messageLabel}</label>
           <textarea

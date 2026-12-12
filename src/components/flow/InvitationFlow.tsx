@@ -10,7 +10,6 @@ import { DetailsStep } from './DetailsStep';
 import { InvitationStep } from './InvitationStep';
 import { MessageStep } from './MessageStep';
 import { RsvpStep } from './RsvpStep';
-import { StepProgress } from './StepParts';
 
 /**
  * The guest page as steps: cover photo → invitation → where & when → RSVP → message.
@@ -49,26 +48,12 @@ export function InvitationFlow({
         />
       );
     case 'invitation':
-      return (
-        <InvitationStep
-          greeting={greeting}
-          top={<StepProgress step="invitation" />}
-          onNext={() => go('details')}
-          onBack={back}
-        />
-      );
+      return <InvitationStep greeting={greeting} onNext={() => go('details')} onBack={back} />;
     case 'details':
-      return (
-        <DetailsStep
-          top={<StepProgress step="details" />}
-          onNext={() => go('rsvp')}
-          onBack={back}
-        />
-      );
+      return <DetailsStep onNext={() => go('rsvp')} onBack={back} />;
     case 'rsvp':
       return (
         <RsvpStep
-          top={<StepProgress step="rsvp" />}
           invitation={invitation}
           draft={draft}
           onAnswer={onAnswer}
@@ -80,7 +65,6 @@ export function InvitationFlow({
     case 'message':
       return (
         <MessageStep
-          top={<StepProgress step="message" />}
           invitation={invitation}
           draft={draft}
           onMessage={onMessage}

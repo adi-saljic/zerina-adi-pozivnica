@@ -3,7 +3,6 @@
 // Keep this file free of browser/Node-only APIs and of import.meta.env.
 //
 // Name order is always Zerina first: "Zerina & Adi", "Zerina i Adi", "Zerini ili Adiju".
-// TODO(Zerina & Adi): confirm the time, the exact address and the RSVP deadline.
 
 export const event = {
   coupleNames: 'Zerina & Adi',
@@ -17,10 +16,9 @@ export const event = {
   weekdayLabel: 'subota',
   /** Decorative short date on the invitation card. */
   dateNumeric: '22 · 05 · 2027',
-  timeLabel: '18:00 (placeholder)',
+  timeLabel: '16:00',
 
   venueName: 'Restoran Nova Bentbaša',
-  address: 'Bentbaša, Sarajevo',
   /** "Otvori u Google Maps" link. */
   mapUrl: 'https://maps.app.goo.gl/1ZUty9yGYdWgKxGz8',
   /**
@@ -33,21 +31,22 @@ export const event = {
     'https://www.google.com/maps/embed?origin=mfe&pb=!1m12!1m8!1m3!1d5753.5921187816275!2d18.4377153!3d43.8600538!3m2!1i1024!2i768!4f13.1!2m1!1sRestaurant+Nova+Bentba%C5%A1a,+Sarajevo!6i16!3m1!1sbs!5m1!1sbs',
 
   /**
-   * RSVP deadline: ISO 8601 WITH timezone offset (summer time in Sarajevo is +02:00).
+   * RSVP deadline: ISO 8601 WITH timezone offset. Sarajevo is +01:00 in winter and
+   * +02:00 in summer (from the last Sunday of March); 22 March 2027 is still winter.
    * Without an offset the server (running in UTC) would close it at the wrong hour,
    * so the API refuses to start RSVPs with a deadline that has no offset.
    * The server env var RSVP_DEADLINE overrides this; the UI always shows the
    * deadline it gets from the API, so the two cannot drift apart.
    */
-  rsvpDeadline: '2027-05-15T23:59:59+02:00',
+  rsvpDeadline: '2027-03-22T23:59:59+01:00',
 
   timeZone: 'Europe/Sarajevo',
 
   /**
-   * Full-screen photo on the cover: a portrait crop for phones, a wide crop for
-   * computers. TODO(Zerina & Adi): placeholder photo from Unsplash; replace the
-   * cover-*.webp files in public/images/ with your photo, same names and sizes
-   * (720×1280, 1440×2560, 1280×720, 2560×1440). index.html preloads them too.
+   * Full-screen photo on the cover: a portrait version for phones, a wide one for
+   * computers. The photo is nearly square, so each file shows it whole and fills
+   * the rest with a blurred copy (720×1560, 1440×3120, 1280×720, 2560×1440;
+   * portrait is 9:19.5 so tall phones don't crop it). index.html preloads them too.
    */
   coverImage: {
     portrait: { small: '/images/cover-720.webp', large: '/images/cover-1440.webp' },
@@ -56,8 +55,9 @@ export const event = {
 
   /**
    * Background music, starts on the "Otvori pozivnicu" tap.
-   * TODO(Zerina & Adi): placeholder track is "Canon in D Major" by Kevin MacLeod
-   * (incompetech.com, CC BY 3.0). Replace public/audio/music.m4a, keep it under ~2 MB.
+   * Track: "Can't Help Falling in Love", Elvis Presley: the whole song (3:00),
+   * AAC 80 kbps (~1.8 MB). Commercial recording, chosen by the couple.
+   * To change it, replace public/audio/music.m4a and keep it under ~2 MB.
    */
   music: {
     enabled: true,

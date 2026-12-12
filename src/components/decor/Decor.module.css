@@ -33,47 +33,8 @@
 
 .divider {
   display: block;
-  width: min(13.75rem, 70%);
+  width: min(100%, calc(var(--r, 1rem) * 16));
+  aspect-ratio: 692 / 149;
   height: auto;
-  margin: var(--space-4) auto;
-}
-
-.line {
-  fill: none;
-  stroke: var(--color-gold-soft);
-  stroke-width: 1;
-}
-
-.leaf {
-  fill: var(--color-gold-faint);
-  stroke: var(--color-gold);
-  stroke-width: 0.8;
-}
-
-.diamond {
-  fill: var(--color-gold);
-}
-
-.sprig {
-  display: block;
-  pointer-events: none;
-}
-
-.stem {
-  fill: none;
-  stroke: var(--color-gold);
-  stroke-width: 1.1;
-  stroke-linecap: round;
-}
-
-.sprigLeaf {
-  fill: var(--color-accent);
-  fill-opacity: 0.22;
-  stroke: var(--color-accent);
-  stroke-opacity: 0.55;
-  stroke-width: 0.8;
-}
-
-.berry {
-  fill: var(--color-gold);
+  margin: var(--space-3) auto;
 }

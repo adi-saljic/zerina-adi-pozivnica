@@ -1,39 +1,39 @@
 import { useEffect, useRef, type ReactNode } from 'react';
-import { Sprig } from './decor/Decor';
+import { useFitToHeight } from '../hooks/useFitToHeight';
 import styles from './Screen.module.css';
 
 /**
- * The invitation card every screen sits on. Moves focus to the heading when a
+ * The framed invitation page every screen sits on: exactly one screen tall, the
+ * content shrinks to fit instead of scrolling. Moves focus to the heading when a
  * screen (or step) appears, so screen readers announce it.
  */
 export function Screen({
   title,
   titleStyle = 'serif',
+  frame = 'light',
   eyebrow,
-  top,
   children,
 }: {
   title: string;
-  /** 'script' for names and greetings, 'serif' for plain headings. */
+  /** 'serif' for headings and greetings, 'script' for a big decorative word. */
   titleStyle?: 'script' | 'serif';
+  /** 'light': red frame on cream. 'dark': cream arch on red. */
+  frame?: 'light' | 'dark';
   /** Small caps line above the title. */
   eyebrow?: ReactNode;
-  /** Rendered above the card (step navigation). */
-  top?: ReactNode;
   children?: ReactNode;
 }) {
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  useFitToHeight(contentRef);
   useEffect(() => {
     headingRef.current?.focus({ preventScroll: true });
   }, []);
 
   return (
-    <main className={styles.page}>
-      {top}
+    <main className={`${styles.page} ${frame === 'dark' ? styles.dark : ''}`}>
       <article className={styles.card}>
-        <Sprig className={styles.sprigTop} />
-        <Sprig className={styles.sprigBottom} flip />
-        <div className={styles.content}>
+        <div ref={contentRef} className={styles.content}>
           {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
           <h1
             ref={headingRef}

@@ -1,23 +1,23 @@
-.figure {
-  margin: var(--space-4) 0 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
-/* Gold mat around the map, like a framed print. */
+/*
+ * Thin mat around the map, like a framed print. It takes all the height the step
+ * has left; the iframe is positioned inside it, so it never adds height of its own.
+ */
 .frame {
-  padding: 6px;
+  position: relative;
+  flex: 1;
+  /* Below this the screen shrinks its content instead (useFitToHeight). */
+  min-height: calc(var(--r, 1rem) * 12);
+  margin-top: var(--space-2);
   border: 1px solid var(--color-gold-soft);
   background: var(--color-gold-faint);
   border-radius: 3px;
 }
 
 .map {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  aspect-ratio: 4 / 3;
+  position: absolute;
+  inset: 4px;
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
   border: 0;
   border-radius: 2px;
   background: var(--color-bg);
@@ -25,7 +25,35 @@
   filter: sepia(0.18) saturate(0.85);
 }
 
-.caption {
-  display: flex;
-  justify-content: center;
+/* Covers the whole map: a tap anywhere opens Google Maps. */
+.link {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+}
+
+/* Top right: Google's own card sits top left, its terms along the bottom. */
+.badge {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px -6px rgb(60 0 0 / 0.6);
+  transition: background-color 0.2s var(--ease);
+}
+
+.link:hover .badge {
+  background: var(--color-accent-dark);
+}
+
+.link:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
 }

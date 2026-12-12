@@ -10,7 +10,7 @@ export function EventSummary() {
       <p className={common.text}>
         {event.weekdayLabel}, {event.dateLabel} · {event.timeLabel}
         <br />
-        {event.venueName}, {event.address}
+        {event.venueName}
       </p>
       <p className={common.text}>
         <a className={common.linkButton} href={event.mapUrl} target="_blank" rel="noopener noreferrer">

@@ -1,7 +1,8 @@
+/* Top right: over the frame ornament, above where the content starts. */
 .toggle {
   position: fixed;
   right: var(--space-4);
-  bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
+  top: calc(var(--space-4) + env(safe-area-inset-top));
   z-index: 10;
   width: var(--tap-size);
   height: var(--tap-size);
@@ -16,6 +17,22 @@
   box-shadow: var(--card-shadow);
   cursor: pointer;
   animation: toggle-in 0.4s var(--ease) both;
+}
+
+/* Music off: a pill with the speaker and "Uključi zvuk". */
+.withLabel {
+  width: auto;
+  gap: var(--space-2);
+  padding: 0 var(--space-4) 0 var(--space-3);
+  border-radius: var(--radius-pill);
+}
+
+.label {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
 .toggle:focus-visible {

@@ -1,44 +1,46 @@
 /*
- * Design tokens: wedding stationery. Ivory paper, gold foil lines, a sage wax seal.
- * Change the look here; components only use these variables.
+ * Design tokens: Art Nouveau invitation (design: "Zerina adi mint.pdf").
+ * Cream paper, deep red ink and frame. Change the look here; components only use
+ * these variables. Frame artwork: public/images/frame/*.svg (light = red frame on
+ * cream, dark = cream arch on red).
  *
  * Fonts (self-hosted via @fontsource in main.tsx, all checked for č ć đ š ž):
- *   script: Pinyon Script (names, greeting, step titles)
- *   serif:  Cormorant Garamond (everything else)
- * To try another pairing (see the font sheet), swap the @fontsource imports in
- * main.tsx and the two family names below.
+ *   script: Luxurious Script (the couple's names)
+ *   serif:  EB Garamond (everything else; free stand-in for Adobe Caslon Pro)
  */
 :root {
   /* Paper & ink */
-  --color-bg: #f1ebe0;
-  --color-bg-deep: #e7dece;
-  --color-surface: #fffdf8;
-  --color-field: #fffefb;
-  --color-text: #2b2620;
-  --color-muted: #6c6257;
+  --color-bg: #fff0ca;
+  --color-bg-deep: #f6e2b4;
+  --color-surface: #fff8e6;
+  /* The frame artwork and the page around the dark (red) frame. */
+  --color-frame: #990000;
+  --color-field: #fff8e6;
+  --color-text: #660000;
+  --color-muted: #7f2f26;
 
-  /* Foil & seal */
-  --color-gold: #a8844f;
-  --color-gold-soft: #dccbab;
-  --color-gold-faint: #efe5d2;
-  --color-accent: #56664f; /* sage: primary actions, wax seal */
-  --color-accent-dark: #435039;
-  --color-accent-tint: #e9ede4;
-  --color-accent-contrast: #fffdf8;
+  /* Ink accents (the old "foil" names are kept so components stay unchanged) */
+  --color-gold: #990000;
+  --color-gold-soft: #e2b9a0;
+  --color-gold-faint: #f8dfbd;
+  --color-accent: #990000; /* primary actions */
+  --color-accent-dark: #660000;
+  --color-accent-tint: #f8dfbd;
+  --color-accent-contrast: #fff0ca;
 
   /* States */
   --color-border: var(--color-gold-soft);
-  --color-border-strong: #b9a681;
-  --color-disabled: #e6dccb;
-  --color-disabled-text: #7d7264;
-  --color-danger: #9b3b2b;
-  --color-focus: #3b4a36;
+  --color-border-strong: #b8695c;
+  --color-disabled: #ead2ae;
+  --color-disabled-text: #85574c;
+  --color-danger: #990000;
+  --color-focus: #660000;
 
   /* Admin: household status dots */
   --color-status-new: #c9bba0;
   --color-status-sent: #6f8fb0;
   --color-status-opened: #d29a3a;
-  --color-status-answered: var(--color-accent);
+  --color-status-answered: #4f7a4a;
 
   /* Cover photo */
   --color-on-photo: #fffdf8;
@@ -47,15 +49,15 @@
   --color-photo-shade-soft: rgb(24 19 14 / 0.3);
 
   /* Typography */
-  --font-script: 'Pinyon Script', 'Great Vibes', 'Snell Roundhand', cursive;
-  --font-serif: 'Cormorant Garamond', 'Cormorant', Georgia, 'Times New Roman', serif;
+  --font-script: 'Luxurious Script', 'Great Vibes', 'Snell Roundhand', cursive;
+  --font-serif: 'EB Garamond Variable', 'EB Garamond', Georgia, 'Times New Roman', serif;
   --font-body: var(--font-serif);
   --font-heading: var(--font-serif);
   --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; /* admin only */
 
   --font-size-xs: 0.8125rem;
   --font-size-sm: 0.95rem;
-  --font-size-base: 1.1875rem; /* Cormorant runs small: 19px reads like 16px */
+  --font-size-base: 1.125rem;
   --font-size-lg: 1.375rem;
   --font-size-xl: 1.75rem;
   --font-size-script-md: 2.4rem;

@@ -1,28 +1,6 @@
-import { PROGRESS_STEPS, type ProgressStep } from '../../hooks/steps';
 import { bs } from '../../i18n/bs';
 import common from '../common.module.css';
 import styles from './Steps.module.css';
-
-/** Dots with step names above the card. */
-export function StepProgress({ step }: { step: ProgressStep }) {
-  const index = PROGRESS_STEPS.indexOf(step);
-  return (
-    <nav aria-label={bs.steps.progress(index + 1, PROGRESS_STEPS.length)}>
-      <ol className={styles.progress}>
-        {PROGRESS_STEPS.map((s, i) => (
-          <li
-            key={s}
-            className={i < index ? styles.done : i === index ? styles.current : styles.todo}
-            aria-current={i === index ? 'step' : undefined}
-          >
-            <span className={styles.dot} aria-hidden="true" />
-            <span className={styles.stepLabel}>{bs.steps[s]}</span>
-          </li>
-        ))}
-      </ol>
-    </nav>
-  );
-}
 
 /** Primary action ("Dalje" / "Spasi") with "Nazad" underneath. */
 export function StepActions({
@@ -44,7 +22,7 @@ export function StepActions({
   type?: 'button' | 'submit';
 }) {
   return (
-    <div className={common.actions}>
+    <div className={`${common.actions} ${styles.stepActions}`}>
       <button
         type={type}
         className={common.primaryButton}

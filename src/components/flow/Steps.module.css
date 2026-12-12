@@ -1,67 +1,16 @@
-/* ---- Progress ------------------------------------------------------------ */
+/* ---- Step actions ----------------------------------------------------------- */
 
-.progress {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-1);
-  position: relative;
+/* "Dalje" / "Spasi" and "Nazad" sit at the bottom of the frame, as in the design. */
+.stepActions {
+  margin-top: auto;
+  padding-top: var(--space-6);
 }
 
-/* Thin gold line behind the dots. */
-.progress::before {
-  content: '';
-  position: absolute;
-  top: 0.4rem;
-  left: 12.5%;
-  right: 12.5%;
-  height: 1px;
-  background: var(--color-gold-soft);
-}
-
-.progress li {
-  position: relative;
+/* Lets the actions inside the message form reach the bottom too. */
+.form {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.dot {
-  width: 0.8rem;
-  height: 0.8rem;
-  border-radius: 50%;
-  border: 1px solid var(--color-gold);
-  background: var(--color-bg);
-  transition:
-    background-color 0.3s var(--ease),
-    transform 0.3s var(--ease);
-}
-
-.done .dot {
-  background: var(--color-gold);
-}
-
-.current .dot {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  transform: scale(1.2);
-}
-
-.stepLabel {
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-muted);
-  text-align: center;
-  line-height: 1.2;
-}
-
-.current .stepLabel {
-  color: var(--color-text);
 }
 
 .backButton {
@@ -108,7 +57,7 @@
 .amp {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.6rem;
+  font-size: calc(var(--r, 1rem) * 1.6);
   color: var(--color-gold);
   margin: 0.15em 0;
 }
@@ -128,7 +77,7 @@
 }
 
 .dateNumeric {
-  font-size: 1.6rem;
+  font-size: calc(var(--r, 1rem) * 1.6);
   font-weight: 500;
   letter-spacing: 0.18em;
   font-variant-numeric: lining-nums tabular-nums;
@@ -187,6 +136,14 @@
   font-size: var(--font-size-xs);
   color: var(--color-muted);
   text-align: right;
+}
+
+/* Small reassurance under the answers ("you can change it later"). */
+.hint {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  font-style: italic;
+  color: var(--color-muted);
 }
 
 .note {

@@ -1,7 +1,8 @@
 /* Full-bleed photo, text in the middle over a soft dark veil. */
 .cover {
   position: relative;
-  min-height: 100dvh;
+  height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   display: flex;
   flex-direction: column;

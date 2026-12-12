@@ -58,8 +58,8 @@
 
 /* The native radio stays visible (works everywhere); :has adds the filled look. */
 .option input {
-  width: 1.15rem;
-  height: 1.15rem;
+  width: calc(var(--r, 1rem) * 1.15);
+  height: calc(var(--r, 1rem) * 1.15);
   margin: 0;
   flex: none;
   accent-color: var(--color-accent);

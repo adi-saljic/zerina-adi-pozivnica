@@ -4,10 +4,9 @@ import { App } from './App';
 // Wedding fonts, self-hosted (no Google requests, CSP stays 'self').
 // Each file covers all subsets with unicode-range, so phones only download
 // latin + latin-ext (č ć đ š ž).
-import '@fontsource/pinyon-script/400.css';
-import '@fontsource/cormorant-garamond/500.css';
-import '@fontsource/cormorant-garamond/600.css';
-import '@fontsource/cormorant-garamond/500-italic.css';
+import '@fontsource/luxurious-script/400.css';
+import '@fontsource-variable/eb-garamond/wght.css';
+import '@fontsource-variable/eb-garamond/wght-italic.css';
 import './styles/global.css';
 
 const root = document.getElementById('root');

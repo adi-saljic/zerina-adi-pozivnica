@@ -82,7 +82,8 @@ export const bs = {
   },
 
   music: {
-    play: 'Pusti muziku',
+    /** Visible next to the speaker while the music is off. */
+    turnOn: 'Uključi zvuk',
     pause: 'Pauziraj muziku',
   },
 
@@ -97,7 +98,7 @@ export const bs = {
       return `Do vjenčanja još ${days} ${unit}`;
     },
     today: 'Danas je naš dan!',
-    alreadyResponded: 'Već ste nam odgovorili. Odgovor možete izmijeniti do roka.',
+    alreadyResponded: 'Već ste nam odgovorili.',
   },
 
   event: {
@@ -105,8 +106,9 @@ export const bs = {
     date: 'Datum',
     time: 'Vrijeme',
     venue: 'Mjesto',
-    address: 'Adresa',
     map: 'Otvori u Google Maps',
+    /** Small badge on the map, which is itself the link. */
+    mapBadge: 'Google Maps',
     mapTitle: `Karta: ${event.venueName}`,
   },
 
@@ -115,6 +117,8 @@ export const bs = {
     deadline: (date: string) => `Molimo vas da odgovorite do ${date}.`,
     attending: 'Dolazi',
     notAttending: 'Ne dolazi',
+    /** Under the Dolazi / Ne dolazi choices. */
+    canChangeLater: (date: string) => `Odgovor možete kasnije izmijeniti, najkasnije do ${date}.`,
     placeholderName: 'Ime (nije obavezno)',
     messageHeading: 'Poruka za mladence',
     messageLabel: 'Želite li nam nešto poručiti? (nije obavezno)',

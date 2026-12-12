@@ -136,7 +136,7 @@
   border: 1px solid var(--color-accent);
   background: var(--color-accent);
   color: var(--color-accent-contrast);
-  min-width: min(15rem, 100%);
+  min-width: min(calc(var(--r, 1rem) * 15), 100%);
   box-shadow: 0 6px 16px -10px rgb(67 80 57 / 0.8);
 }
 

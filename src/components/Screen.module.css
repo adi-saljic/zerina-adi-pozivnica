@@ -1,50 +1,82 @@
+/*
+ * The page is the frame artwork from the design (1080×1920, public/images/frame/).
+ * It is cut in three: the top and bottom keep their proportions, and a thin slice
+ * in between is stretched, so on tall phones the frame fills the screen without
+ * distorting the ornaments.
+ *
+ * Never scrolls: the page is exactly one screen tall, the frame is as large as fits
+ * (9:16 on computers, full screen on phones), and everything inside is sized in
+ * frame units (--r), which useFitToHeight shrinks further (--fit) if needed.
+ */
 .page {
-  max-width: var(--page-max-width);
-  margin: 0 auto;
-  padding: var(--space-6) var(--space-4) var(--space-10);
+  --card-w: min(100vw, 100dvh * 9 / 16);
+  --frame-top: url('/images/frame/light-top.svg');
+  --frame-mid: url('/images/frame/light-mid.svg');
+  --frame-bottom: url('/images/frame/light-bottom.svg');
+  display: flex;
+  justify-content: center;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.dark {
+  --frame-top: url('/images/frame/dark-top.svg');
+  --frame-mid: url('/images/frame/dark-mid.svg');
+  --frame-bottom: url('/images/frame/dark-bottom.svg');
+  background: var(--color-frame);
+}
+
+.card {
+  width: var(--card-w);
+  height: 100%;
+  container-type: size;
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-}
-
-/* Double gold frame: the border plus an inset outline, like a foil-printed card. */
-.card {
-  position: relative;
-  background: var(--color-surface);
-  border: 1px solid var(--color-gold-soft);
-  outline: 1px solid var(--color-gold-soft);
-  outline-offset: -10px;
-  border-radius: 2px;
-  box-shadow: var(--card-shadow);
-  /* Extra room at the bottom for the corner sprig. */
-  padding: var(--space-10) var(--space-6) calc(var(--space-10) + var(--space-6));
+  /* First layer paints on top: top and bottom cover the stretched middle. */
+  background:
+    var(--frame-top) top center / 100% auto no-repeat,
+    var(--frame-bottom) bottom center / 100% auto no-repeat,
+    var(--frame-mid) center / 100% 100% no-repeat;
   text-align: center;
-  animation: card-in 0.6s var(--ease) both;
 }
 
+/* Inside the arch: offsets measured on the 1080-wide artwork. */
 .content {
-  position: relative;
+  /* One unit of the artwork, and a "rem" that grows and shrinks with the frame. */
+  --u: min(100cqw / 1080, 100cqh / 1920);
+  --r: calc(var(--u) * 40 * var(--fit, 1));
+
+  /* The global tokens, re-expressed in frame units for everything inside. */
+  --font-size-xs: calc(var(--r) * 0.8125);
+  --font-size-sm: calc(var(--r) * 0.95);
+  --font-size-base: calc(var(--r) * 1.125);
+  --font-size-lg: calc(var(--r) * 1.375);
+  --font-size-xl: calc(var(--r) * 1.75);
+  --font-size-script-md: calc(var(--r) * 2.4);
+  --font-size-script-lg: calc(var(--r) * 3.1);
+  --font-size-script-xl: calc(var(--r) * 4.2);
+  --space-1: calc(var(--r) * 0.25);
+  --space-2: calc(var(--r) * 0.5);
+  --space-3: calc(var(--r) * 0.75);
+  --space-4: var(--r);
+  --space-5: calc(var(--r) * 1.25);
+  --space-6: calc(var(--r) * 1.5);
+  --space-8: calc(var(--r) * 2);
+  --space-10: calc(var(--r) * 2.5);
+  --tap-size: calc(var(--r) * 3);
+
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-}
-
-.sprigTop,
-.sprigBottom {
-  position: absolute;
-  width: 4.5rem;
-  height: 4.5rem;
-  opacity: 0.9;
-}
-
-.sprigTop {
-  top: 2px;
-  left: 2px;
-}
-
-.sprigBottom {
-  bottom: 2px;
-  right: 2px;
+  padding: 26cqw 13cqw 15cqw;
+  font-size: var(--font-size-base);
+  /* Last resort only, when even the smallest --fit does not fit. */
+  overflow-y: auto;
+  animation: content-in 0.6s var(--ease) both;
 }
 
 .eyebrow {
@@ -60,21 +92,24 @@
 .titleScript {
   margin: 0;
   color: var(--color-text);
+  /* The arch is narrower at the top. */
+  padding-inline: 5cqw;
 }
 
 .title {
   font-family: var(--font-heading);
-  font-size: var(--font-size-xl);
+  font-size: calc(var(--r) * 1.5);
+  font-style: italic;
   font-weight: 600;
-  line-height: 1.2;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
 }
 
 .titleScript {
   font-family: var(--font-script);
   font-weight: 400;
-  font-size: var(--font-size-script-md);
+  font-size: var(--font-size-script-lg);
   line-height: 1.15;
-  padding-inline: var(--space-4);
 }
 
 .title:focus,
@@ -82,19 +117,9 @@
   outline: none;
 }
 
-@keyframes card-in {
+@keyframes content-in {
   from {
     opacity: 0;
     transform: translateY(12px);
-  }
-}
-
-@media (min-width: 30rem) {
-  .page {
-    padding-top: var(--space-10);
-  }
-
-  .card {
-    padding-inline: var(--space-10);
   }
 }

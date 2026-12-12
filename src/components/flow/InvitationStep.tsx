@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react';
 import { event } from '../../config/event';
 import { bs } from '../../i18n/bs';
 import { daysUntil } from '../../lib/format';
@@ -11,18 +10,16 @@ import styles from './Steps.module.css';
 /** The invitation card itself: names, date, countdown. */
 export function InvitationStep({
   greeting,
-  top,
   onNext,
   onBack,
 }: {
   greeting: string;
-  top: ReactNode;
   onNext: () => void;
   onBack: () => void;
 }) {
   const days = daysUntil(event.dateIso);
   return (
-    <Screen title={greeting} titleStyle="serif" top={top}>
+    <Screen title={greeting}>
       <p className={styles.invite}>{bs.invitation.invite}</p>
       <p className={styles.names}>
         <span>{event.brideName}</span>
