@@ -161,8 +161,8 @@ export const bs = {
 
   whatsapp: {
     invite: (p: { salutation: Salutation; displayName: string; url: string }) =>
-      `${p.salutation} ${p.displayName}, ${event.brideName} i ${event.groomName} se vjenčavaju ` +
-      `i bilo bi nam drago da budete s nama 💍 Ovdje je vaša pozivnica i potvrda dolaska: ${p.url}`,
+      `${p.salutation} ${p.displayName}, u pozivnici su svi detalji (datum, vrijeme i mjesto) i kratka forma za vaš odgovor. ` +
+      `Molimo vas da je otvorite i pošaljete nam odgovor: ${p.url}`,
   },
 
   admin: {
